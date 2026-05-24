@@ -1,0 +1,1492 @@
+<!doctype html>
+
+<html class="dark" data-cursorstyle="true" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AzzzK | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind Theme Config -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#2e3637",
+              "on-error-container": "#ffdad6",
+              "on-surface-variant": "#b9cacb",
+              "on-surface": "#dce4e5",
+              outline: "#849495",
+              secondary: "#c1c6d7",
+              "surface-dim": "#0d1515",
+              "tertiary-container": "#fed639",
+              "border-stroke": "rgba(255, 255, 255, 0.10)",
+              "on-secondary-container": "#b3b8c8",
+              "secondary-container": "#434957",
+              "on-tertiary-container": "#715d00",
+              "primary-fixed": "#7df4ff",
+              "on-primary-container": "#006970",
+              "inverse-on-surface": "#2a3233",
+              "secondary-fixed": "#dde2f3",
+              "on-primary": "#00363a",
+              "error-container": "#93000a",
+              "accent-cyan": "#00F0FF",
+              "primary-container": "#00f0ff",
+              "on-secondary": "#2b303d",
+              "on-tertiary-fixed": "#231b00",
+              "text-primary": "#E2E8F0",
+              "glass-substrate": "rgba(15, 23, 42, 0.40)",
+              "tertiary-fixed": "#ffe179",
+              "primary-fixed-dim": "#00dbe9",
+              "on-primary-fixed-variant": "#004f54",
+              error: "#ffb4ab",
+              "on-secondary-fixed-variant": "#414754",
+              "secondary-fixed-dim": "#c1c6d7",
+              "on-secondary-fixed": "#161c28",
+              background: "#0d1515",
+              "canvas-base": "#030712",
+              "on-tertiary-fixed-variant": "#554500",
+              "surface-tint": "#00dbe9",
+              "surface-container-lowest": "#080f10",
+              "surface-variant": "#2e3637",
+              surface: "#0d1515",
+              "inverse-primary": "#006970",
+              "surface-container-high": "#232b2c",
+              "tertiary-fixed-dim": "#eac324",
+              "on-primary-fixed": "#002022",
+              "on-tertiary": "#3b2f00",
+              "surface-bright": "#333b3b",
+              primary: "#dbfcff",
+              "surface-container": "#192122",
+              "surface-container-low": "#151d1e",
+              "on-error": "#690005",
+              tertiary: "#fff5de",
+              "outline-variant": "#3b494b",
+              "inverse-surface": "#dce4e5",
+              "on-background": "#dce4e5",
+              "text-secondary": "#94A3B8",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "stack-md": "1rem",
+              "stack-lg": "2.5rem",
+              "grid-margin": "2rem",
+              "stack-sm": "0.5rem",
+              "container-max": "1280px",
+              gutter: "1.5rem",
+            },
+            fontFamily: {
+              subheading: ["Inter"],
+              "headline-lg-mobile": ["Inter"],
+              "display-hero": ["Inter"],
+              "metadata-mono": ["JetBrains Mono"],
+              "headline-lg": ["Inter"],
+              "body-main": ["Inter"],
+            },
+            fontSize: {
+              subheading: ["20px", { lineHeight: "1.5", fontWeight: "700" }],
+              "headline-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "900",
+                },
+              ],
+              "display-hero": [
+                "80px",
+                {
+                  lineHeight: "1.0",
+                  letterSpacing: "-0.05em",
+                  fontWeight: "900",
+                },
+              ],
+              "metadata-mono": [
+                "12px",
+                {
+                  lineHeight: "1.0",
+                  letterSpacing: "0.2em",
+                  fontWeight: "400",
+                },
+              ],
+              "headline-lg": [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "900",
+                },
+              ],
+              "body-main": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #030712;
+        color: #dce4e5;
+        overflow-x: hidden;
+      }
+
+      /* Base Glass Styling */
+      .glass {
+        background: rgba(15, 23, 42, 0.4);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .glass-xl {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .glow-blob {
+        filter: blur(120px);
+        pointer-events: none;
+      }
+
+      /* Dynamic Island Smooth Spring Transition */
+      .dynamic-island {
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Shimmer Effect for Dynamic Island */
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-150%) skewX(-20deg);
+        }
+        100% {
+          transform: translateX(150%) skewX(-20deg);
+        }
+      }
+      .dynamic-island::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transform: skewX(-20deg);
+        animation: shimmer 4s infinite cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+
+      .timeline-axis::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1px;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          #00f0ff,
+          transparent
+        );
+      }
+      .stack-card {
+        position: sticky;
+        top: 120px;
+      }
+
+      /* High Fidelity Preloader */
+      @keyframes loading-bar {
+        0% {
+          transform: scaleX(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scaleX(1);
+          opacity: 0;
+        }
+      }
+      @keyframes fade-text {
+        0% {
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      .animate-loading-bar {
+        animation: loading-bar 1.5s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+      }
+      .animate-fade-text {
+        animation: fade-text 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      /* Glass Glint Hover/Touch Effect */
+      .glint-card {
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.2s ease;
+      }
+      .glint-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(255, 255, 255, 0.05),
+          transparent
+        );
+        transform: skewX(-20deg);
+        transition: left 0.5s ease;
+        pointer-events: none;
+        z-index: 10;
+      }
+      .glint-card:hover::before,
+      .glint-card:active::before {
+        left: 150%;
+      }
+      .glint-card:active {
+        transform: scale(0.98);
+      }
+
+      /* Button Snap */
+      .btn-snap {
+        transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .btn-snap:active {
+        transform: scale(0.96);
+      }
+
+      /* Page Transition Animation */
+      .page-fade-in {
+        animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Scroll Reveal Utility Classes */
+      .reveal-hidden {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Staggered Delay Utility */
+      .delay-100 {
+        transition-delay: 100ms;
+      }
+      .delay-200 {
+        transition-delay: 200ms;
+      }
+      .delay-300 {
+        transition-delay: 300ms;
+      }
+
+      /* Progressive Text Reveal */
+      .word-reveal {
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: bottom;
+      }
+      .word-reveal > span {
+        display: inline-block;
+        transform: translateY(100%);
+        opacity: 0;
+        transition:
+          transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.6s ease;
+      }
+      .word-reveal.revealed > span {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      #particle-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+        .dynamic-island::after,
+        .glint-card::before {
+          display: none;
+        }
+        .reveal-hidden {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .word-reveal > span {
+          transform: translateY(0);
+          opacity: 1;
+          transition: none;
+        }
+        #preloader {
+          display: none !important;
+        }
+      }
+
+      [data-page] {
+        display: none;
+      }
+      [data-page].active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body class="font-body-main selection:bg-accent-cyan selection:text-black">
+    <!-- Ambient Particles Canvas -->
+    <canvas height="3194" id="particle-canvas" width="1280"></canvas>
+    <!-- Background Glows -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+      <div
+        class="glow-blob absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-accent-cyan/10 rounded-full"
+      ></div>
+      <div
+        class="glow-blob absolute -bottom-[10%] -right-[10%] w-[40%] h-[40%] bg-blue-500/5 rounded-full"
+      ></div>
+    </div>
+    <!-- Preloader -->
+    <div
+      class="fixed inset-0 z-[9999] bg-canvas-base flex flex-col items-center justify-center pointer-events-none"
+      id="preloader"
+      style="opacity: 0; transition: opacity 0.5s; display: none"
+    >
+      <div
+        class="text-metadata-mono font-metadata-mono mb-4 tracking-[0.3em] text-accent-cyan animate-fade-text"
+      >
+        SYSTEM INITIALIZING...
+      </div>
+      <div class="w-64 h-[1px] overflow-hidden rounded-full">
+        <div
+          class="h-full bg-accent-cyan animate-loading-bar origin-left"
+        ></div>
+      </div>
+    </div>
+    <!-- Dynamic Island Navigation -->
+    <header
+      class="fixed top-0 left-0 right-0 z-[100] flex justify-center p-5"
+      id="nav-container"
+    >
+      <nav
+        class="dynamic-island glass rounded-full h-12 flex items-center justify-between px-6 cursor-pointer group hover:w-[450px] md:hover:w-[700px] w-[110px]"
+        data-cur="pointer"
+        id="dynamic-island"
+      >
+        <div
+          class="flex items-center gap-3 shrink-0"
+          onclick="navigateTo('home')"
+        >
+          <span class="material-symbols-outlined text-accent-cyan text-sm"
+            >fingerprint</span
+          >
+          <span
+            class="font-metadata-mono text-metadata-mono text-on-surface whitespace-nowrap hidden"
+            id="nav-title"
+            >AZKA.FIRMANSYAH</span
+          >
+        </div>
+        <div
+          class="hidden group-hover:flex items-center gap-6 ml-6 animate-in fade-in slide-in-from-right-4 duration-500"
+        >
+          <button
+            class="font-metadata-mono text-[10px] text-on-surface-variant hover:text-accent-cyan transition-colors"
+            onclick="navigateTo('home')"
+          >
+            HOME
+          </button>
+          <button
+            class="font-metadata-mono text-[10px] text-on-surface-variant hover:text-accent-cyan transition-colors"
+            onclick="navigateTo('services')"
+          >
+            SERVICES
+          </button>
+          <button
+            class="font-metadata-mono text-[10px] text-on-surface-variant hover:text-accent-cyan transition-colors"
+            onclick="navigateTo('projects')"
+          >
+            PROJECTS
+          </button>
+          <button
+            class="font-metadata-mono text-[10px] text-on-surface-variant hover:text-accent-cyan transition-colors"
+            onclick="scrollToContact()"
+          >
+            CONTACT
+          </button>
+        </div>
+        <div class="shrink-0 flex items-center">
+          <div
+            class="w-1.5 h-1.5 rounded-full bg-accent-cyan animate-pulse"
+          ></div>
+        </div>
+      </nav>
+    </header>
+    <main class="relative z-10 w-full" id="main-content">
+      <!-- HOME PAGE -->
+      <div class="active page-fade-in" data-page="home">
+        <!-- Hero Section -->
+        <section
+          class="min-h-screen flex flex-col items-center justify-center px-grid-margin text-center pt-16"
+          id="hero"
+        >
+          <div class="max-w-4xl mx-auto reveal-visible">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 glass rounded-full mb-8"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-accent-cyan animate-pulse"
+              ></span>
+              <span class="font-metadata-mono text-metadata-mono uppercase"
+                >System Online</span
+              >
+            </div>
+            <h1
+              class="font-display-hero text-headline-lg-mobile md:text-display-hero leading-tight mb-6"
+              id="hero-headline"
+            >
+              <span class="word-reveal revealed"
+                ><span class="">MINDSET</span></span
+              >
+              <span class="word-reveal delay-100 revealed"
+                ><span class="">DRIVEN.</span></span
+              ><br />
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-blue-400"
+              >
+                <span class="word-reveal delay-200 revealed"
+                  ><span class="">SYSTEMS</span></span
+                >
+                <span class="word-reveal delay-300 revealed"
+                  ><span class="">ENGINEERED.</span></span
+                >
+              </span>
+            </h1>
+            <p
+              class="font-subheading text-subheading text-on-surface-variant max-w-2xl mx-auto mb-12 delay-200 reveal-visible"
+            >
+              Information Systems Architect &amp; Web Developer specialized in
+              building secure, high-performance digital environments.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row items-center justify-center gap-4 delay-300 reveal-visible"
+            >
+              <button
+                class="px-8 py-4 bg-accent-cyan text-canvas-base font-bold rounded-xl btn-snap shadow-[0_0_20px_rgba(0,240,255,0.3)]"
+                onclick="toggleActionSheet()"
+              >
+                INITIATE PROTOCOL
+              </button>
+              <button
+                class="px-8 py-4 glass text-on-surface font-bold rounded-xl btn-snap"
+                onclick="navigateTo('projects')"
+              >
+                VIEW SYSTEM LOGS
+              </button>
+            </div>
+          </div>
+        </section>
+        <!-- Bento Grid Section -->
+        <section
+          class="py-stack-lg px-grid-margin max-w-container-max mx-auto"
+          id="about"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <!-- Large Widget: Profile -->
+            <div
+              class="md:col-span-8 glass glint-card rounded-[2rem] p-stack-lg flex flex-col md:flex-row gap-8 items-center reveal-visible"
+            >
+              <div
+                class="w-48 h-48 rounded-3xl overflow-hidden shrink-0 border border-white/10"
+              >
+                <img
+                  alt="Profile Image"
+                  class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZRwnIzNFzA_KzUtUdaQF06ErBKIkiuxYuh_W_0YlagT2XaIMAnwljn7mcsYKXqzwHHDxEr4vD0-obERnHTL5ydQF3wd66IYIGADYOeDAHxLPgtpyQFidRyg7SynWVUouOfTALzVWV42gKFtS4EXWcvR_dG_1GqFj5U9a2RlhiC7lNnqaGUSifbR3OpJm-2-4pl6f4060wUnPVB0FB8j7v-aXvE6fbvcBIPDmntyxzNE08yXnTAPksnBsD8v0hSz5-rrw64HyQD-XWges"
+                />
+              </div>
+              <div class="">
+                <h2
+                  class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-4 uppercase tracking-tighter"
+                >
+                  Academic Engine
+                </h2>
+                <p class="text-on-surface-variant mb-6 font-body-main">
+                  Currently refining my architecture at
+                  <span class="text-accent-cyan">MNC University</span>, building
+                  upon the technical foundation established at
+                  <span class="text-accent-cyan">SMKN 7 Baleendah</span>. My
+                  focus lies at the intersection of enterprise logic and fluid
+                  user interfaces.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-3 py-1 glass border-accent-cyan/30 rounded-full font-metadata-mono text-[10px]"
+                    >SMKN 7 BALEENDAH</span
+                  >
+                  <span
+                    class="px-3 py-1 glass border-accent-cyan/30 rounded-full font-metadata-mono text-[10px]"
+                    >MNC UNIVERSITY</span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- Widget 2: Tech Stack -->
+            <div
+              class="md:col-span-4 glass glint-card rounded-[2rem] p-stack-lg flex flex-col justify-between delay-100 reveal-visible"
+            >
+              <h3
+                class="font-subheading text-subheading mb-4 uppercase tracking-widest"
+              >
+                Core Stack
+              </h3>
+              <div class="grid grid-cols-3 gap-4">
+                <div class="flex flex-col items-center gap-2 group">
+                  <div
+                    class="w-12 h-12 glass rounded-xl flex items-center justify-center group-hover:border-accent-cyan transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-accent-cyan"
+                      >code</span
+                    >
+                  </div>
+                  <span class="font-metadata-mono text-[10px]">NEXT.JS</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group">
+                  <div
+                    class="w-12 h-12 glass rounded-xl flex items-center justify-center group-hover:border-accent-cyan transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-accent-cyan"
+                      >terminal</span
+                    >
+                  </div>
+                  <span class="font-metadata-mono text-[10px]">NODE</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group">
+                  <div
+                    class="w-12 h-12 glass rounded-xl flex items-center justify-center group-hover:border-accent-cyan transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-accent-cyan"
+                      >database</span
+                    >
+                  </div>
+                  <span class="font-metadata-mono text-[10px]">POSTGRE</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group">
+                  <div
+                    class="w-12 h-12 glass rounded-xl flex items-center justify-center group-hover:border-accent-cyan transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-accent-cyan"
+                      >security</span
+                    >
+                  </div>
+                  <span class="font-metadata-mono text-[10px]">AUTH.JS</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group">
+                  <div
+                    class="w-12 h-12 glass rounded-xl flex items-center justify-center group-hover:border-accent-cyan transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-accent-cyan"
+                      >api</span
+                    >
+                  </div>
+                  <span class="font-metadata-mono text-[10px]">TRPC</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group">
+                  <div
+                    class="w-12 h-12 glass rounded-xl flex items-center justify-center group-hover:border-accent-cyan transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-accent-cyan"
+                      >layers</span
+                    >
+                  </div>
+                  <span class="font-metadata-mono text-[10px]">TAILWIND</span>
+                </div>
+              </div>
+            </div>
+            <!-- Widget 3: Focus Vectors -->
+            <div
+              class="md:col-span-5 glass glint-card rounded-[2rem] p-stack-lg delay-100 reveal-visible"
+            >
+              <h3
+                class="font-subheading text-subheading mb-6 uppercase tracking-widest"
+              >
+                Focus Vectors
+              </h3>
+              <div class="space-y-6">
+                <div class="">
+                  <div
+                    class="flex justify-between font-metadata-mono text-[10px] mb-2"
+                  >
+                    <span class="">FRONTEND ARCHITECTURE</span>
+                    <span class="text-accent-cyan">92%</span>
+                  </div>
+                  <div
+                    class="w-full h-1 bg-white/5 rounded-full overflow-hidden"
+                  >
+                    <div
+                      class="h-full bg-accent-cyan w-[92%] shadow-[0_0_10px_rgba(0,240,255,0.5)]"
+                    ></div>
+                  </div>
+                </div>
+                <div class="">
+                  <div
+                    class="flex justify-between font-metadata-mono text-[10px] mb-2"
+                  >
+                    <span class="">BACKEND INFRASTRUCTURE</span>
+                    <span class="text-accent-cyan">88%</span>
+                  </div>
+                  <div
+                    class="w-full h-1 bg-white/5 rounded-full overflow-hidden"
+                  >
+                    <div
+                      class="h-full bg-accent-cyan w-[88%] shadow-[0_0_10px_rgba(0,240,255,0.5)]"
+                    ></div>
+                  </div>
+                </div>
+                <div class="">
+                  <div
+                    class="flex justify-between font-metadata-mono text-[10px] mb-2"
+                  >
+                    <span class="">CYBER SECURITY</span>
+                    <span class="text-accent-cyan">75%</span>
+                  </div>
+                  <div
+                    class="w-full h-1 bg-white/5 rounded-full overflow-hidden"
+                  >
+                    <div
+                      class="h-full bg-accent-cyan w-[75%] shadow-[0_0_10px_rgba(0,240,255,0.5)]"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Widget 4: BNSP Certification -->
+            <div
+              class="md:col-span-7 glass glint-card rounded-[2rem] p-stack-lg flex items-center justify-between overflow-hidden relative delay-200 reveal-visible"
+            >
+              <div class="relative z-10">
+                <div
+                  class="inline-block px-3 py-1 bg-accent-cyan/10 border border-accent-cyan/30 rounded-lg text-accent-cyan font-metadata-mono text-[10px] mb-4"
+                >
+                  CERTIFIED
+                </div>
+                <h3 class="font-headline-lg text-headline-lg-mobile mb-2">
+                  BNSP JUNIOR PROGRAMMER
+                </h3>
+                <p class="text-on-surface-variant max-w-sm">
+                  Validated expertise in structural programming and enterprise
+                  application standards.
+                </p>
+              </div>
+              <div class="absolute -right-8 -bottom-8 opacity-10">
+                <span class="material-symbols-outlined !text-[12rem]"
+                  >verified</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- SERVICES PAGE -->
+      <div
+        class="page-fade-in pt-32 pb-24 px-grid-margin max-w-container-max mx-auto"
+        data-page="services"
+      >
+        <header class="mb-16 text-center max-w-3xl mx-auto">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 glass rounded-full mb-6"
+          >
+            <span class="material-symbols-outlined text-accent-cyan text-sm"
+              >settings_suggest</span
+            >
+            <span class="font-metadata-mono text-metadata-mono uppercase"
+              >Capabilities</span
+            >
+          </div>
+          <h2
+            class="font-display-hero text-headline-lg-mobile md:text-headline-lg mb-6 tracking-tighter uppercase"
+          >
+            Professional Services
+          </h2>
+          <p class="text-on-surface-variant text-subheading">
+            Architecting scalable digital solutions through precise engineering
+            and strategic foresight.
+          </p>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <!-- Service Card 1 -->
+          <div
+            class="glass glint-card rounded-[2rem] p-8 border-t-2 border-accent-cyan/50"
+          >
+            <div
+              class="w-14 h-14 bg-accent-cyan/10 rounded-2xl flex items-center justify-center mb-6"
+            >
+              <span class="material-symbols-outlined text-accent-cyan text-3xl"
+                >architecture</span
+              >
+            </div>
+            <h3 class="font-subheading text-xl mb-4">Digital Architecture</h3>
+            <p class="text-on-surface-variant mb-8 text-sm leading-relaxed">
+              Designing complex system infrastructures that balance performance,
+              security, and scalability for enterprise-level applications.
+            </p>
+            <ul
+              class="space-y-3 font-metadata-mono text-[10px] text-on-surface"
+            >
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-accent-cyan rounded-full"></span>
+                CLOUD INFRASTRUCTURE
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-accent-cyan rounded-full"></span>
+                DATABASE MODELING
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-accent-cyan rounded-full"></span>
+                API ECOSYSTEMS
+              </li>
+            </ul>
+          </div>
+          <!-- Service Card 2 -->
+          <div
+            class="glass glint-card rounded-[2rem] p-8 border-t-2 border-blue-500/50"
+          >
+            <div
+              class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6"
+            >
+              <span class="material-symbols-outlined text-blue-400 text-3xl"
+                >verified_user</span
+              >
+            </div>
+            <h3 class="font-subheading text-xl mb-4">Security Auditing</h3>
+            <p class="text-on-surface-variant mb-8 text-sm leading-relaxed">
+              Rigorous vulnerability assessments and system hardening protocols
+              to ensure your data assets remain impenetrable.
+            </p>
+            <ul
+              class="space-y-3 font-metadata-mono text-[10px] text-on-surface"
+            >
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
+                PENTESTING
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
+                COMPLIANCE AUDITS
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
+                ENCRYPTION SETUP
+              </li>
+            </ul>
+          </div>
+          <!-- Service Card 3 -->
+          <div
+            class="glass glint-card rounded-[2rem] p-8 border-t-2 border-purple-500/50"
+          >
+            <div
+              class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6"
+            >
+              <span class="material-symbols-outlined text-purple-400 text-3xl"
+                >query_stats</span
+              >
+            </div>
+            <h3 class="font-subheading text-xl mb-4">Tech Consulting</h3>
+            <p class="text-on-surface-variant mb-8 text-sm leading-relaxed">
+              Strategic technology advisory helping businesses navigate digital
+              transformation with modern stack recommendations.
+            </p>
+            <ul
+              class="space-y-3 font-metadata-mono text-[10px] text-on-surface"
+            >
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
+                STACK OPTIMIZATION
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
+                PERFORMANCE TUNING
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
+                LEGACY MIGRATION
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Tabular Service Comparison -->
+        <div class="mt-24">
+          <h3
+            class="font-headline-lg text-headline-lg-mobile mb-12 text-center uppercase tracking-tighter"
+          >
+            Engagement Models
+          </h3>
+          <div
+            class="glass overflow-hidden rounded-[2rem] border border-white/5"
+          >
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 border-b border-white/10">
+                  <th
+                    class="p-6 font-metadata-mono text-xs uppercase text-on-surface-variant"
+                  >
+                    Protocol
+                  </th>
+                  <th
+                    class="p-6 font-metadata-mono text-xs uppercase text-on-surface-variant"
+                  >
+                    Focus
+                  </th>
+                  <th
+                    class="p-6 font-metadata-mono text-xs uppercase text-on-surface-variant"
+                  >
+                    Timeline
+                  </th>
+                  <th
+                    class="p-6 font-metadata-mono text-xs uppercase text-on-surface-variant"
+                  >
+                    Output
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="text-sm">
+                <tr
+                  class="border-b border-white/5 hover:bg-white/5 transition-colors"
+                >
+                  <td class="p-6 font-bold text-accent-cyan">
+                    RAPID PROTOTYPE
+                  </td>
+                  <td class="p-6">MVP Development</td>
+                  <td class="p-6">2-4 Weeks</td>
+                  <td class="p-6">Functional Beta</td>
+                </tr>
+                <tr
+                  class="border-b border-white/5 hover:bg-white/5 transition-colors"
+                >
+                  <td class="p-6 font-bold text-accent-cyan">
+                    ENTERPRISE SCALE
+                  </td>
+                  <td class="p-6">Full Infrastructure</td>
+                  <td class="p-6">3-6 Months</td>
+                  <td class="p-6">Production System</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition-colors">
+                  <td class="p-6 font-bold text-accent-cyan">SYSTEM AUDIT</td>
+                  <td class="p-6">Security &amp; Perf</td>
+                  <td class="p-6">1-2 Weeks</td>
+                  <td class="p-6">Technical Report</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- PROJECTS PAGE -->
+      <div
+        class="page-fade-in pt-32 pb-24 px-grid-margin max-w-container-max mx-auto"
+        data-page="projects"
+      >
+        <header class="mb-16">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 glass rounded-full mb-6"
+          >
+            <span class="material-symbols-outlined text-accent-cyan text-sm"
+              >terminal</span
+            >
+            <span class="font-metadata-mono text-metadata-mono uppercase"
+              >Work Archives</span
+            >
+          </div>
+          <h2
+            class="font-display-hero text-headline-lg-mobile md:text-headline-lg mb-6 tracking-tighter uppercase"
+          >
+            Project Portfolio
+          </h2>
+          <p class="text-on-surface-variant text-subheading max-w-2xl">
+            A technical deep-dive into the architectural solutions engineered by
+            Muhamad Azka.
+          </p>
+        </header>
+        <div class="space-y-12">
+          <!-- Project 1: Virtual Hotel Management -->
+          <div
+            class="glass-xl glint-card rounded-[3rem] p-8 md:p-12 border border-white/5 group"
+          >
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <div class="flex items-center gap-4 mb-6">
+                  <span class="font-metadata-mono text-accent-cyan text-xs"
+                    >SYSTEMS ARCHITECTURE</span
+                  >
+                  <span class="w-1 h-1 rounded-full bg-white/20"></span>
+                  <span
+                    class="font-metadata-mono text-on-surface-variant text-xs"
+                    >2024</span
+                  >
+                </div>
+                <h3 class="font-headline-lg text-headline-lg-mobile mb-6">
+                  Virtual Hotel Management Hub
+                </h3>
+                <p
+                  class="text-on-surface-variant text-body-main mb-8 leading-relaxed"
+                >
+                  A high-performance ERP system engineered for seamless
+                  hospitality operations. This production-grade architecture
+                  features real-time inventory tracking, guest management
+                  protocols, and automated financial reporting modules designed
+                  to handle concurrent enterprise traffic.
+                </p>
+                <div class="flex flex-wrap gap-3 mb-8">
+                  <span
+                    class="px-4 py-1.5 glass rounded-full font-metadata-mono text-[10px]"
+                    >NEXT.JS 14</span
+                  >
+                  <span
+                    class="px-4 py-1.5 glass rounded-full font-metadata-mono text-[10px]"
+                    >POSTGRESQL</span
+                  >
+                  <span
+                    class="px-4 py-1.5 glass rounded-full font-metadata-mono text-[10px]"
+                    >TRPC</span
+                  >
+                </div>
+                <button
+                  class="px-8 py-3 bg-accent-cyan text-canvas-base font-bold rounded-xl btn-snap"
+                >
+                  LAUNCH PROTOCOL
+                </button>
+              </div>
+              <div
+                class="aspect-video glass rounded-2xl overflow-hidden relative border border-white/10"
+              >
+                <img
+                  alt="Hotel Management Hub"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 opacity-80"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4KayrozXCrz458pL_sNwCHsogYKj9COVhMHQcWbjCZLmrZGEOkynWMHdUPNhGyqd3Ah1Ium0RjioUNaITjlY_VJQdwOmAW3l7Ap84XcdqYthUQ90HM-O34HdTV1HNzbusXecuPE8TU2PwrnZhYE2VRBsqY8qQOQF36Q8iaDoZcNKDfDjjuu53J9oZj1VoAuuZtsUOuSC9vFp4LeZtsKcLZCO6olPY3f5Qn4_sTLCA6SAix4zCFvmEH-q-0vMteIy0x8lJZfKPlt6g"
+                />
+              </div>
+            </div>
+          </div>
+          <!-- Project 2: Academic Engine -->
+          <div
+            class="glass-xl glint-card rounded-[3rem] p-8 md:p-12 border border-white/5 group"
+          >
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div
+                class="order-2 lg:order-1 aspect-square md:aspect-video lg:aspect-square glass rounded-2xl overflow-hidden border border-white/10"
+              >
+                <div
+                  class="w-full h-full p-8 flex flex-col justify-center bg-gradient-to-br from-accent-cyan/10 to-transparent"
+                >
+                  <div class="space-y-4">
+                    <div class="h-2 w-3/4 bg-accent-cyan/20 rounded-full"></div>
+                    <div class="h-2 w-1/2 bg-accent-cyan/10 rounded-full"></div>
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                      <div
+                        class="h-32 glass rounded-xl border-accent-cyan/20 flex flex-col items-center justify-center"
+                      >
+                        <span class="text-accent-cyan font-bold text-2xl"
+                          >MNC</span
+                        >
+                        <span class="text-[10px] font-metadata-mono"
+                          >UNIVERSITY</span
+                        >
+                      </div>
+                      <div
+                        class="h-32 glass rounded-xl border-white/10 flex flex-col items-center justify-center"
+                      >
+                        <span class="text-white/60 font-bold text-2xl"
+                          >SMKN7</span
+                        >
+                        <span class="text-[10px] font-metadata-mono"
+                          >BALEENDAH</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="order-1 lg:order-2">
+                <div class="flex items-center gap-4 mb-6">
+                  <span class="font-metadata-mono text-blue-400 text-xs"
+                    >ACADEMIC FRAMEWORK</span
+                  >
+                  <span class="w-1 h-1 rounded-full bg-white/20"></span>
+                  <span
+                    class="font-metadata-mono text-on-surface-variant text-xs"
+                    >PROGRESSIVE</span
+                  >
+                </div>
+                <h3 class="font-headline-lg text-headline-lg-mobile mb-6">
+                  Academic Engine
+                </h3>
+                <p
+                  class="text-on-surface-variant text-body-main mb-8 leading-relaxed"
+                >
+                  A refined digital architecture developed for SMKN 7 Baleendah
+                  and expanded through MNC University. This framework focuses on
+                  the intersection of enterprise logic and fluid user
+                  interfaces, providing a scalable backbone for educational
+                  management systems.
+                </p>
+                <div class="flex flex-wrap gap-3 mb-8">
+                  <span
+                    class="px-4 py-1.5 glass rounded-full font-metadata-mono text-[10px]"
+                    >SYSTEM DESIGN</span
+                  >
+                  <span
+                    class="px-4 py-1.5 glass rounded-full font-metadata-mono text-[10px]"
+                    >PHP</span
+                  >
+                  <span
+                    class="px-4 py-1.5 glass rounded-full font-metadata-mono text-[10px]"
+                    >MYSQL</span
+                  >
+                </div>
+                <button
+                  class="px-8 py-3 glass text-on-surface font-bold rounded-xl btn-snap"
+                >
+                  REVIEW ARCHITECTURE
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Project 3: BNSP Certification -->
+          <div
+            class="glass-xl glint-card rounded-[3rem] p-8 md:p-12 border border-white/5 relative overflow-hidden group"
+          >
+            <div
+              class="absolute -right-20 -top-20 w-80 h-80 bg-accent-cyan/5 rounded-full blur-[100px]"
+            ></div>
+            <div
+              class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8"
+            >
+              <div>
+                <div
+                  class="inline-block px-3 py-1 bg-accent-cyan/10 border border-accent-cyan/30 rounded-lg text-accent-cyan font-metadata-mono text-[10px] mb-6 uppercase"
+                >
+                  Certified Professional
+                </div>
+                <h3 class="font-headline-lg text-headline-lg-mobile mb-4">
+                  BNSP JUNIOR PROGRAMMER
+                </h3>
+                <p
+                  class="text-on-surface-variant text-body-main max-w-xl leading-relaxed"
+                >
+                  Nationally validated expertise in structural programming
+                  standards. This certification confirms mastery over standard
+                  operating procedures for enterprise-grade software development
+                  and maintenance.
+                </p>
+              </div>
+              <div class="shrink-0">
+                <div
+                  class="w-40 h-40 glass rounded-full flex items-center justify-center border-2 border-accent-cyan/20 group-hover:border-accent-cyan transition-colors duration-500"
+                >
+                  <span
+                    class="material-symbols-outlined !text-[5rem] text-accent-cyan animate-pulse"
+                    >verified</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- SHARED FOOTER SECTION -->
+      <footer
+        class="bg-surface-dim border-t border-border-stroke pt-8 pb-12 px-grid-margin"
+        id="contact"
+      >
+        <div class="max-w-container-max mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-16">
+            <div class="reveal-visible">
+              <h2
+                class="font-display-hero text-headline-lg-mobile md:text-headline-lg leading-none mb-8 tracking-tighter"
+              >
+                LET'S BUILD THE<br /><span class="text-accent-cyan uppercase"
+                  >Future.</span
+                >
+              </h2>
+              <p class="text-on-surface-variant text-subheading mb-12 max-w-md">
+                Currently accepting select projects for 2024 and beyond. Secure
+                a transmission today.
+              </p>
+              <div class="flex gap-6">
+                <a
+                  class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-accent-cyan hover:text-canvas-base transition-all btn-snap"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined">alternate_email</span>
+                </a>
+                <a
+                  class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-accent-cyan hover:text-canvas-base transition-all btn-snap"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined">link</span>
+                </a>
+                <a
+                  class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-accent-cyan hover:text-canvas-base transition-all btn-snap"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined">chat</span>
+                </a>
+              </div>
+            </div>
+            <div
+              class="glass-xl p-stack-lg rounded-[2.5rem] delay-200 reveal-visible"
+            >
+              <form class="space-y-6">
+                <div>
+                  <label
+                    class="font-metadata-mono text-[10px] uppercase text-on-surface-variant block mb-2"
+                    >Sender Name</label
+                  >
+                  <input
+                    class="w-full bg-canvas-base border border-white/10 rounded-xl px-6 py-4 focus:border-accent-cyan focus:ring-0 transition-all text-on-surface placeholder:text-white/10"
+                    placeholder="Nama"
+                    type="text"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="font-metadata-mono text-[10px] uppercase text-on-surface-variant block mb-2"
+                    >Transmission Link</label
+                  >
+                  <input
+                    class="w-full bg-canvas-base border border-white/10 rounded-xl px-6 py-4 focus:border-accent-cyan focus:ring-0 transition-all text-on-surface placeholder:text-white/10"
+                    placeholder="email@gmail.com"
+                    type="email"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="font-metadata-mono text-[10px] uppercase text-on-surface-variant block mb-2"
+                    >Manifest Details</label
+                  >
+                  <textarea
+                    class="w-full bg-canvas-base border border-white/10 rounded-xl px-6 py-4 focus:border-accent-cyan focus:ring-0 transition-all text-on-surface placeholder:text-white/10"
+                    placeholder="DESCRIBE YOUR PROJECT SYSTEM ARCHITECTURE..."
+                    rows="4"
+                  ></textarea>
+                </div>
+                <button
+                  class="w-full py-5 bg-accent-cyan text-canvas-base font-black rounded-xl btn-snap shadow-[0_0_20px_rgba(0,240,255,0.2)]"
+                  type="button"
+                >
+                  SEND TRANSMISSION
+                </button>
+              </form>
+            </div>
+          </div>
+          <div
+            class="flex flex-col md:flex-row justify-between items-center gap-8 pt-12 border-t border-white/5 reveal-visible"
+          >
+            <div
+              class="font-metadata-mono text-metadata-mono font-bold text-on-surface"
+            >
+              © 2024 MUHAMAD AZKA FIRMANSYAH. ALL SYSTEMS OPERATIONAL.
+            </div>
+            <div
+              class="flex gap-8 font-metadata-mono text-metadata-mono text-on-surface-variant"
+            >
+              <a
+                class="hover:text-accent-cyan transition-colors cursor-pointer"
+                onclick="navigateTo('home')"
+                >RESUME</a
+              >
+              <a
+                class="hover:text-accent-cyan transition-colors cursor-pointer"
+                onclick="navigateTo('projects')"
+                >PROJECTS</a
+              >
+              <a
+                class="hover:text-accent-cyan transition-colors cursor-pointer"
+                href="#"
+                >NETWORK</a
+              >
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <!-- iOS Style Action Sheet -->
+    <div
+      class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] opacity-0 pointer-events-none transition-opacity duration-300"
+      id="action-sheet-overlay"
+      onclick="toggleActionSheet()"
+    ></div>
+    <div
+      class="fixed bottom-0 left-0 right-0 z-[201] translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
+      id="action-sheet"
+    >
+      <div class="max-w-md mx-auto px-4 pb-8">
+        <div class="glass rounded-[2rem] overflow-hidden mb-3">
+          <div class="p-6 border-b border-white/10 text-center">
+            <h3
+              class="font-subheading text-sm text-on-surface-variant mb-1 uppercase"
+            >
+              System Actions
+            </h3>
+            <p class="text-xs text-white/30">Select a protocol to execute</p>
+          </div>
+          <button
+            class="w-full p-5 text-center font-bold text-accent-cyan hover:bg-white/5 active:bg-white/10 border-b border-white/10 transition-colors btn-snap"
+          >
+            Download Technical CV
+          </button>
+          <button
+            class="w-full p-5 text-center font-bold text-on-surface hover:bg-white/5 active:bg-white/10 border-b border-white/10 transition-colors btn-snap"
+          >
+            Schedule Consultation
+          </button>
+          <button
+            class="w-full p-5 text-center font-bold text-on-surface hover:bg-white/5 active:bg-white/10 transition-colors btn-snap"
+          >
+            Review Code Library
+          </button>
+        </div>
+        <button
+          class="w-full glass p-5 rounded-[2rem] font-black text-on-surface btn-snap"
+          onclick="toggleActionSheet()"
+        >
+          CANCEL
+        </button>
+      </div>
+    </div>
+    <script>
+      // State Routing Engine
+      let currentPage = "home";
+
+      function navigateTo(pageId) {
+        if (currentPage === pageId) return;
+
+        const pages = document.querySelectorAll("[data-page]");
+        pages.forEach((page) => {
+          page.classList.remove("active");
+          if (page.getAttribute("data-page") === pageId) {
+            page.classList.add("active");
+          }
+        });
+
+        currentPage = pageId;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // Re-trigger scroll reveals for the new page
+        document
+          .querySelectorAll(".reveal-hidden")
+          .forEach((el) => revealObserver.observe(el));
+      }
+
+      function scrollToContact() {
+        document
+          .getElementById("contact")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      // 1. Preloader Logic & Progressive Text Reveal
+      window.addEventListener("load", () => {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        setTimeout(() => {
+          const preloader = document.getElementById("preloader");
+          if (!prefersReducedMotion) {
+            preloader.style.opacity = "0";
+            preloader.style.transition = "opacity 0.5s ease";
+          }
+          setTimeout(() => {
+            preloader.style.display = "none";
+            if (!prefersReducedMotion) {
+              document.querySelectorAll(".word-reveal").forEach((el) => {
+                el.classList.add("revealed");
+              });
+            }
+          }, 500);
+        }, 1500);
+      });
+
+      // 2. Scroll-Reveal Logic
+      const revealCallback = (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            entry.target.classList.remove("reveal-hidden");
+          }
+        });
+      };
+      const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+      const revealObserver = new IntersectionObserver(
+        revealCallback,
+        revealOptions,
+      );
+      document
+        .querySelectorAll(".reveal-hidden")
+        .forEach((el) => revealObserver.observe(el));
+
+      // 3. Dynamic Island Navigation Logic
+      window.addEventListener("scroll", () => {
+        const island = document.getElementById("dynamic-island");
+        const navTitle = document.getElementById("nav-title");
+
+        if (window.scrollY > 100) {
+          island.classList.remove("w-[320px]", "md:w-[450px]");
+          island.classList.add("w-[110px]");
+          navTitle.classList.add("hidden");
+        } else {
+          island.classList.add("w-[320px]", "md:w-[450px]");
+          island.classList.remove("w-[110px]");
+          navTitle.classList.remove("hidden");
+        }
+      });
+
+      // 4. Action Sheet Logic
+      function toggleActionSheet() {
+        const sheet = document.getElementById("action-sheet");
+        const overlay = document.getElementById("action-sheet-overlay");
+        if (sheet.classList.contains("translate-y-full")) {
+          sheet.classList.remove("translate-y-full");
+          overlay.classList.remove("opacity-0", "pointer-events-none");
+        } else {
+          sheet.classList.add("translate-y-full");
+          overlay.classList.add("opacity-0", "pointer-events-none");
+        }
+      }
+
+      // 5. Ambient Particles
+      const canvas = document.getElementById("particle-canvas");
+      const ctx = canvas.getContext("2d");
+      let particlesArray = [];
+      const numberOfParticles = 40;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        initParticles();
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 2 + 0.5;
+          this.speedY = Math.random() * 0.5 - 0.25;
+        }
+        update(scrollY) {
+          this.y += this.speedY - scrollY * 0.0005;
+          if (this.y < 0) this.y = canvas.height;
+          if (this.y > canvas.height) this.y = 0;
+        }
+        draw() {
+          ctx.fillStyle = "rgba(0, 240, 255, 0.3)";
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function initParticles() {
+        particlesArray = [];
+        for (let i = 0; i < numberOfParticles; i++) {
+          particlesArray.push(new Particle());
+        }
+      }
+
+      function animateParticles() {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = 0; i < particlesArray.length; i++) {
+            particlesArray[i].update(window.scrollY);
+            particlesArray[i].draw();
+          }
+          requestAnimationFrame(animateParticles);
+        }
+      }
+
+      resizeCanvas();
+      animateParticles();
+    </script>
+    <style id="cursor_vars">
+      :root {
+        --pointer-url:
+          url(https://lh3.googleusercontent.com/aida-public/AB6AXuCHv93z27_V11q7k_7h79U353KqBBy6zUu_wXy_wN8zK0_0l6z8y_6zW_1zG_1zG_1zG_1zG_1zG_1zG_1zG_1zG)
+            3 0,
+          auto;
+        --cursor-url:
+          url(https://lh3.googleusercontent.com/aida-public/AB6AXuCHv93z27_V11q7k_7h79U353KqBBy6zUu_wXy_wN8zK0_0l6z8y_6zW_1zG_1zG_1zG_1zG_1zG_1zG_1zG_1zG)
+            2 0,
+          auto;
+      }
+    </style>
+  </body>
+</html>
